@@ -123,7 +123,7 @@ Your production address needs no Vercel login, so GitHub's webhooks and the `air
 
 1. Sign in to the admin, and open **Settings**.
 2. Under **Enroll a repository**, enter `owner/name`, and select **Enroll**.
-3. Compare the Node version, the package manager, and the commands with the repository's CI. Change each value that differs, and save.
+3. Compare the Node version, the package manager, and the commands with the repository's CI. Change each value that differs, and save. Enrollment cannot read a command for one test file from every `test` script, such as `vitest run`. When **Test command for one file** is empty, enter one with `<file>` in place of the path, such as `pnpm exec vitest run <file>`.
 4. Set a **Monthly budget** for the repository.
 
 The agent reviews only enrolled repositories. Open a pull request, push to one, or comment `@your-review-agent` on one to start the first review. The setup is complete when the `Review Agent` check shows a title that starts with `Merge confidence`.
@@ -134,7 +134,7 @@ Each of these is optional and is in the admin:
 
 - **Block merges.** Set **Gate mode** to blocking. A finding at the blocking severity or above then fails the check. Then add `Review Agent` as a required check in the repository's ruleset on GitHub.
 - **Start fewer reviews.** **Start a review** can wait for the `run-checks` label or for a comment that names the App.
-- **Route by path.** On the **Routing** page, a rule sets the model, the reasoning effort, and the cost limit of one review for the paths that it matches. Without a rule, a review stops at $10.
+- **Route by path.** On the **Routing** page, a rule sets the model, the reasoning effort, and the cost limit of one review for the paths that it matches. Without a rule, a review stops at $10. To set one limit for every review, add a rule with the path `**`.
 - **Teach it.** On the **Lessons** page, add what a review must check in one part of the code. Put rules for the whole repository in its `AGENTS.md`, which each review reads.
 
 ### Read Linear issues

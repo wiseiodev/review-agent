@@ -39,7 +39,7 @@ function OpenReviews({
     );
   }
   if (count === 0) {
-    return <p className="muted">Each open PR has a review of its head.</p>;
+    return <p className="muted">No open PR waits for a review.</p>;
   }
   const reviews = `${count} ${count === 1 ? "review" : "reviews"}`;
   return (
