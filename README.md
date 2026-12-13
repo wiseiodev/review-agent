@@ -23,7 +23,7 @@ Follow [docs/setup.md](docs/setup.md). You need:
 - A Vercel team. The setup is tested on the Pro plan.
 - A GitHub organization that you own.
 
-Every review costs money: model calls, sandbox time, and a small amount for GitHub tokens and webhooks. The default limit is $10 of model cost for one review. The guide shows how to set a monthly budget and a hard spend limit.
+Every review costs money: model calls, sandbox time, and a small amount for GitHub tokens and webhooks. The default limit is $10 of model cost for one review. The guide shows how to set a monthly budget for a repository and a spend limit for the project.
 
 ## Know the limits
 
@@ -32,7 +32,8 @@ Every review costs money: model calls, sandbox time, and a small amount for GitH
 - It reviews TypeScript, JavaScript, and Rust repositories best. It can read any language, but its runtime setup and its symbol lists cover only these.
 - Enrolled repositories run pull request code in a sandbox. The sandbox gets no credential, but it has internet access.
 - Two pull requests can have the same head commit, and GitHub keeps one check for it. A later review without findings on one can then pass the check that the other one failed. The findings stay open on their own pull request.
-- The monthly budget of a repository counts a review as $0 when AI Gateway never gives its price. The admin shows such a review as not priced. The AI Gateway budget in the setup guide still counts it.
+- The monthly budget of a repository counts a review as $0 when AI Gateway never gives its price. The admin shows such a review as not priced. The AI Gateway budget in the setup guide still counts it, except when the team uses its own provider keys.
+- In a public repository, any GitHub user can start a review, with a pull request or a comment that names the agent. The monthly budget limits the cost.
 - The model IDs are in [agent/lib/models.ts](agent/lib/models.ts). Change them there when a model retires.
 
 ## Work on it
