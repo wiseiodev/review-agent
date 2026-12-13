@@ -1,0 +1,31 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.4/schema.json",
+  "files": {
+    "includes": [
+      "drizzle.config.ts",
+      "vitest.config.ts",
+      "next.config.ts",
+      "proxy.ts",
+      "app/**/*.ts",
+      "app/**/*.tsx",
+      "app/**/*.css",
+      "agent/**/*.ts",
+      "evals/**/*.ts",
+      "evals/**/*.json",
+      "scripts/**/*.ts",
+      "tests/**/*.ts",
+      "cli/**/*.mjs",
+      "cli/package.json",
+      "package.json",
+      "tsconfig.json",
+      "!!.eve"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space"
+  },
+  "linter": {
+    "enabled": true
+  }
+}

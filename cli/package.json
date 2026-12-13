@@ -1,0 +1,17 @@
+{
+  "name": "review-agent-cli",
+  "version": "0.6.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "air": "air.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "air.mjs",
+    "snapshot.mjs"
+  ]
+}
