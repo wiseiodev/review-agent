@@ -109,7 +109,15 @@ vercel deploy --prod
 
 The build applies the database migrations, and then builds the admin and the agent. To deploy on each push to `main`, connect the repository in the Vercel project's **Settings > Git**.
 
-Open your address. With Vercel's default deployment protection, a `vercel.app` address also asks for a Vercel login. To let people without a Vercel account use the admin and the `air` command, add a custom domain, and add its `/auth/callback` URL to the OAuth app. The admin has its own sign-in on each address.
+Check that the agent answers with `"ok":true`:
+
+```sh
+curl https://<your address>/eve/v1/health
+```
+
+Then open your address, and select **Sign in with GitHub**. GitHub asks one time for read access to your organizations. Your organization must have a check mark on that page.
+
+Your production address needs no Vercel login, so GitHub's webhooks and the `air` command reach it. Keep Vercel's deployment protection on its default, which protects the other addresses of the project. To use your own domain, add it to the project, and add its `/auth/callback` URL to the OAuth app.
 
 ## 8. Enroll a repository
 
