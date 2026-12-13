@@ -31,6 +31,8 @@ Every review costs money: model calls, sandbox time, and a small amount for GitH
 - It works only with repositories on github.com.
 - It reviews TypeScript, JavaScript, and Rust repositories best. It can read any language, but its runtime setup and its symbol lists cover only these.
 - Enrolled repositories run pull request code in a sandbox. The sandbox gets no credential, but it has internet access.
+- Two pull requests can have the same head commit, and GitHub keeps one check for it. A later review without findings on one can then pass the check that the other one failed. The findings stay open on their own pull request.
+- The monthly budget of a repository counts a review as $0 when AI Gateway never gives its price. The admin shows such a review as not priced. The AI Gateway budget in the setup guide still counts it.
 - The model IDs are in [agent/lib/models.ts](agent/lib/models.ts). Change them there when a model retires.
 
 ## Work on it
