@@ -1,0 +1,10 @@
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm commitlint:edit "{1}"
+pre-push:
+  commands:
+    checks:
+      # Git sets GIT_DIR and its other local variables for a hook. Unset them
+      # so that the tests' own temporary repositories stay apart from this one.
+      run: unset $(git rev-parse --local-env-vars) && pnpm checks

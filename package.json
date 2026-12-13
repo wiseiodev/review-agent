@@ -1,0 +1,59 @@
+{
+  "name": "review-agent",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@11.24.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "type": "module",
+  "imports": {
+    "#*": "./agent/*"
+  },
+  "scripts": {
+    "build": "node scripts/check-settings.ts && pnpm db:migrate && next build",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "dev": "eve dev --port 2001",
+    "dev:admin": "next dev --port 2002",
+    "env:dev": "vercel env pull .env.local --yes",
+    "start": "eve start",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "eval": "eve eval --strict",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "checks:ci": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "checks": "pnpm checks:ci && eve build --skip-sandbox-prewarm && next build",
+    "commitlint:edit": "commitlint --edit",
+    "prepare": "if [ -z \"${CI:-}\" ] && git rev-parse --git-dir >/dev/null 2>&1; then lefthook install; fi"
+  },
+  "dependencies": {
+    "@vercel/connect": "2.8.0",
+    "@vercel/oidc": "4.0.6",
+    "@vercel/sandbox": "3.3.0",
+    "ai": "7.1.5",
+    "drizzle-orm": "0.45.2",
+    "eve": "1.11.0",
+    "next": "16.4.6",
+    "pg": "8.23.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.5",
+    "@commitlint/cli": "^20.5.3",
+    "@commitlint/config-conventional": "^20.5.3",
+    "@types/node": "^25.9.3",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "lefthook": "^2.2.2",
+    "typescript": "7.0.1-rc",
+    "vitest": "^4.1.10"
+  }
+}
