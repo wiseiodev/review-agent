@@ -86,7 +86,7 @@ const enrolledNotice = (repo: string, unread: string[]) =>
       expect(redirect.message).toBe(
         `notice=Enrolled ${repo}. Its next PR event starts a review with these settings.${
           unread.length > 0
-            ? ` The default branch did not give ${unread.join(", ")}, so each keeps its default.`
+            ? ` The default branch did not give ${unread.join(", ")}, so ${unread.length === 1 ? "it keeps" : "each keeps"} its default.`
             : ""
         }`,
       );

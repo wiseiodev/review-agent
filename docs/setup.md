@@ -93,13 +93,13 @@ openssl rand -base64 48 | tr -d '\n' | vercel env add ADMIN_SESSION_SECRET produ
 
 ## 6. Limit the cost
 
-Do this before the first review. This command stops all model calls of the project at $50 in one month:
+Do this before the first review. This command stops the model calls of the project at $50 of AI Gateway credits in one month:
 
 ```sh
 vercel ai-gateway budgets set project review-agent --limit 50
 ```
 
-Your Vercel team pays for the model calls through [AI Gateway](https://vercel.com/docs/ai-gateway), so the team needs AI Gateway credits or its own provider keys there. Vercel also bills the sandbox time and the [Connect tokens and webhooks](https://vercel.com/docs/connect/pricing).
+Your Vercel team pays for the model calls through [AI Gateway](https://vercel.com/docs/ai-gateway), so the team needs AI Gateway credits or its own provider keys there. A Gateway budget [does not count spend on your own provider keys](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets). With your own keys, use the repository's **Monthly budget** in step 8 and the cost limit of each review. The monthly budget counts the cost of reviews. It does not count the agent's replies in review threads or its lesson drafts. Vercel also bills the sandbox time and the [Connect tokens and webhooks](https://vercel.com/docs/connect/pricing).
 
 ## 7. Deploy
 
@@ -123,8 +123,10 @@ Your production address needs no Vercel login, so GitHub's webhooks and the `air
 
 1. Sign in to the admin, and open **Settings**.
 2. Under **Enroll a repository**, enter `owner/name`, and select **Enroll**.
-3. Compare the Node version, the package manager, and the commands with the repository's CI. Change each value that differs, and save.
+3. Compare the Node version, the package manager, and the commands with the repository's CI. Change each value that differs, and save. Enrollment cannot read a command for one test file from every `test` script, such as `vitest run`. When **Test command for one file** is empty, enter one with `<file>` in place of the path, such as `pnpm exec vitest run <file>`.
 4. Set a **Monthly budget** for the repository.
+
+In a public repository, any GitHub user can cause model costs, because the agent does not check who opens a pull request or who names it in a comment. The monthly budget stops new work when the finished reviews reach it, but it does not count replies. To prevent these costs, turn the repository's reviews off.
 
 The agent reviews only enrolled repositories. Open a pull request, push to one, or comment `@your-review-agent` on one to start the first review. The setup is complete when the `Review Agent` check shows a title that starts with `Merge confidence`.
 
@@ -134,7 +136,9 @@ Each of these is optional and is in the admin:
 
 - **Block merges.** Set **Gate mode** to blocking. A finding at the blocking severity or above then fails the check. Then add `Review Agent` as a required check in the repository's ruleset on GitHub.
 - **Start fewer reviews.** **Start a review** can wait for the `run-checks` label or for a comment that names the App.
-- **Route by path.** On the **Routing** page, a rule sets the model, the reasoning effort, and the cost limit of one review for the paths that it matches. Without a rule, a review stops at $10.
+- **Route by path.** On the **Routing** page, a rule sets the model, the reasoning effort, and the cost limit of one review for the paths that it matches. A review takes the first rule that matches. When no rule matches, it stops at $10. To change that limit, add a last rule with the path `**`. Some reviews do not follow that rule:
+  - Each earlier rule keeps its own limit. For example, after a `docs/**` rule with a $20 limit, a `**` rule with a $1 limit does not change the limit of a documentation review. In the first place, the `**` rule replaces the model, the effort, and the limit of every other rule.
+  - A pull request with 300 or more changed files matches no rule, so its review stops at $10. A review also stops at $10 when the agent cannot read the changed files or the rules.
 - **Teach it.** On the **Lessons** page, add what a review must check in one part of the code. Put rules for the whole repository in its `AGENTS.md`, which each review reads.
 
 ### Read Linear issues
